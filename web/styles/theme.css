@@ -1,0 +1,215 @@
+/*
+  نظام التصميم الجديد لـ"الدقة" - فاتح، تركوازي هادئ، مطابق للمعاينة المعتمدة.
+  ملاحظة دمج: هذا الملف يستبدل ملف المتغيرات القديم (theme.css أو variables.css
+  حسب اسمه عندك). استيراده يجب أن يسبق أي CSS آخر بـ index.html.
+  يستخدم نفس أسماء الكلاسات المعتمدة أصلاً بصفحاتك (card, data-table, btn-primary,
+  btn-small, btn-danger, form-row, error-message, page-header, badge) بحيث ينطبق
+  فورًا بدون تعديل أي ملف JS.
+*/
+
+:root {
+  /* ألوان الخلفيات */
+  --bg-page: #F4F7F6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #F0F5F3;
+  --bg-sidebar: #FFFFFF;
+
+  /* التركوازي - اللون المميز الجديد (أفتح وأهدأ من السابق) */
+  --accent: #0F9D77;
+  --accent-hover: #0C8163;
+  --accent-light: #E1F5EE;
+  --accent-text-on-light: #085041;
+
+  /* النصوص */
+  --text-primary: #1A2420;
+  --text-secondary: #5B6B65;
+  --text-muted: #8B9A94;
+
+  /* الحدود */
+  --border: #E4EAE8;
+  --border-strong: #CFD9D6;
+
+  /* الحالات */
+  --success-bg: #EAF3DE;
+  --success-text: #27500A;
+  --danger-bg: #FCEBEB;
+  --danger-text: #791F1F;
+  --warning-bg: #FAEEDA;
+  --warning-text: #633806;
+
+  --radius: 10px;
+  --radius-card: 14px;
+  --font-sans: 'Tajawal', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="dark"] {
+  --bg-page: #101613;
+  --bg-surface: #17201C;
+  --bg-surface-muted: #1D2823;
+  --bg-sidebar: #141C18;
+
+  --accent: #2DD4BF;
+  --accent-hover: #22B8A5;
+  --accent-light: #10352E;
+  --accent-text-on-light: #6EE7D2;
+
+  --text-primary: #EAF3EF;
+  --text-secondary: #9DB0A9;
+  --text-muted: #6B7D76;
+
+  --border: #26332D;
+  --border-strong: #33453D;
+
+  --success-bg: #173404;
+  --success-text: #97C459;
+  --danger-bg: #501313;
+  --danger-text: #F09595;
+  --warning-bg: #412402;
+  --warning-text: #FAC775;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+}
+
+/* ---------- الهيكل العام (Sidebar / Topbar) ---------- */
+
+.app-shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 240px;
+  background: var(--bg-sidebar);
+  border-left: 1px solid var(--border);
+  padding: 1rem 0.75rem;
+}
+
+.sidebar-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 2px;
+  cursor: pointer;
+}
+.sidebar-link:hover { background: var(--bg-surface-muted); color: var(--text-primary); }
+.sidebar-link.active { background: var(--accent-light); color: var(--accent-text-on-light); font-weight: 500; }
+
+.topbar {
+  height: 64px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem;
+}
+
+.main-content { flex: 1; padding: 1.5rem; max-width: 1280px; }
+
+/* ---------- بطاقات ---------- */
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-size: 15px; font-weight: 500; margin: 0 0 1rem;
+  color: var(--text-primary);
+}
+
+.kpi-card {
+  background: var(--bg-surface-muted);
+  border-radius: var(--radius-card);
+  padding: 1rem 1.25rem;
+}
+.kpi-card .kpi-label { font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; }
+.kpi-card .kpi-value { font-size: 22px; font-weight: 500; margin: 0; font-family: var(--font-mono); }
+.kpi-card.kpi-positive { background: var(--success-bg); }
+.kpi-card.kpi-positive .kpi-value { color: var(--success-text); }
+
+.page-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.25rem;
+}
+.page-header h2 { font-size: 18px; font-weight: 500; margin: 0; }
+
+/* ---------- نماذج ---------- */
+
+.form-row { margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+.form-row label { font-size: 13px; color: var(--text-secondary); }
+
+input, select, textarea {
+  font-family: var(--font-sans);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.btn-primary {
+  background: var(--accent); color: #fff; border: none;
+  border-radius: var(--radius); padding: 10px 20px;
+  font-size: 14px; font-weight: 500; cursor: pointer;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+  background: var(--bg-surface); color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius); padding: 10px 20px;
+  font-size: 14px; cursor: pointer;
+}
+
+.btn-small { padding: 5px 10px; font-size: 12px; border-radius: 6px; cursor: pointer; border: none; }
+.btn-danger { background: var(--danger-bg); color: var(--danger-text); }
+
+.error-message {
+  background: var(--danger-bg); color: var(--danger-text);
+  padding: 10px 14px; border-radius: var(--radius); font-size: 13px;
+  margin-top: 10px;
+}
+.success-message {
+  background: var(--success-bg); color: var(--success-text);
+  padding: 10px 14px; border-radius: var(--radius); font-size: 13px;
+  margin-top: 10px;
+}
+
+/* ---------- جداول ---------- */
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  text-align: right; color: var(--text-secondary); font-weight: 400;
+  padding: 10px 8px; border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 10px 8px; border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.data-table tr:hover td { background: var(--bg-surface-muted); }
+
+/* ---------- شارات الحالة ---------- */
+
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 500;
+}
+.badge-success { background: var(--success-bg); color: var(--success-text); }
+.badge-danger { background: var(--danger-bg); color: var(--danger-text); }
+.badge-warning { background: var(--warning-bg); color: var(--warning-text); }
+.badge-neutral { background: var(--bg-surface-muted); color: var(--text-secondary); }

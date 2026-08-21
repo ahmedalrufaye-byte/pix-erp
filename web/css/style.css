@@ -1,0 +1,452 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg: #0F1720;
+  --surface: #16212C;
+  --surface-2: #1D2A38;
+  --border: #253444;
+  --text: #E7ECF2;
+  --text-muted: #8A97A8;
+  --accent: #3B82F6;
+  --accent-dim: #2563EB;
+  --accent-2: #6366F1;
+  --danger: #F87171;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --radius: 10px;
+  --shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+[data-theme="light"] {
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --surface-2: #F0F2F6;
+  --border: #E1E6ED;
+  --text: #16212C;
+  --text-muted: #667085;
+  --accent: #2563EB;
+  --accent-dim: #1D4ED8;
+  --accent-2: #4F46E5;
+  --shadow: 0 8px 24px rgba(20,30,45,0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+.num {
+  font-family: 'JetBrains Mono', 'Tajawal', monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap; /* يمنع لف الأرقام لسطر ثانٍ بأي جدول بالتطبيق - الحاوية تعطي تمرير أفقي بدلاً من ذلك */
+}
+
+/* شريط سحب النافذة (Electron frameless-like feel مع الحدود الافتراضية) */
+.titlebar {
+  -webkit-app-region: drag;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.titlebar .mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* عنصر التوقيع البصري: "شريط المعايرة" — خط تدرّج مع علامات تجزئة، يرمز للدقة/القياس */
+.calibration-rule {
+  height: 6px;
+  width: 100%;
+  background:
+    repeating-linear-gradient(
+      to left,
+      var(--accent) 0, var(--accent) 1px,
+      transparent 1px, transparent 12px
+    ),
+    linear-gradient(to left, var(--accent) 0%, var(--accent-2) 100%);
+  background-size: 100% 6px, 100% 100%;
+  opacity: 0.9;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+input {
+  font-family: inherit;
+  -webkit-app-region: no-drag;
+}
+
+/* تنسيق أساسي عام لأي input/select/textarea بكل التطبيق - يغطي حتى الخانات غير الملفوفة
+   بـ.field (مثل خانات جداول الأصناف: الكمية، السعر، الخصم%...) اللي كانت تطلع بمظهر
+   المتصفح الافتراضي الخام (بدون خلفية أو حدود) قبل هذا الإصلاح. .field input تحته يبقى
+   يضيف padding أكبر للحقول الرئيسية، لكن كل خانة بالتطبيق الآن محمية بحد أدنى من التنسيق. */
+input[type="text"], input[type="number"], input[type="email"], input[type="password"],
+input[type="date"], input[type="tel"], select, textarea {
+  font-family: 'Tajawal', sans-serif; /* select لا يرث الخط تلقائيًا ببعض المتصفحات - يرجع لخط النظام بدونه */
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+input[type="text"]:focus, input[type="number"]:focus, input[type="email"]:focus,
+input[type="password"]:focus, input[type="date"]:focus, input[type="tel"]:focus,
+select:focus, textarea:focus {
+  border-color: var(--accent);
+}
+
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  font-size: 15.5px;
+  font-weight: 700;
+  transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+.btn-primary:hover { background: var(--accent-dim); color: #ffffff; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.field input, .field select, .field textarea {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--accent);
+}
+
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.error-banner {
+  background: rgba(248,113,113,0.12);
+  border: 1px solid rgba(248,113,113,0.4);
+  color: var(--danger);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 14.5px;
+  display: none;
+}
+.error-banner.show { display: block; }
+
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 6px; border: 2px solid var(--surface); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------------- محتوى الصفحات الداخلية (router.js) ---------------- */
+
+.page-title {
+  font-size: 22.5px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--text);
+}
+.page-sub {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  margin: 0 0 20px;
+}
+
+.note-box {
+  background: rgba(45,212,191,0.08);
+  border: 1px solid rgba(45,212,191,0.3);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 14.5px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+/* الجداول */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.data-table thead th {
+  text-align: center;
+  padding: 12px 16px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-align: center;
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: var(--surface-2); }
+.data-table .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+.data-table .loading-row td {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 24px;
+}
+
+/* شارات الحالة */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.badge.paid, .badge.received, .badge.approved, .badge.confirmed, .badge.accepted, .badge.converted {
+  background: rgba(52,211,153,0.12);
+  color: var(--success);
+  border-color: rgba(52,211,153,0.35);
+}
+.badge.pending, .badge.draft, .badge.preparing, .badge.sent, .badge.unpaid {
+  background: rgba(251,191,36,0.12);
+  color: var(--warning);
+  border-color: rgba(251,191,36,0.35);
+}
+.badge.shipped, .badge.partially_paid {
+  background: rgba(99,102,241,0.12);
+  color: var(--accent-2);
+  border-color: rgba(99,102,241,0.35);
+}
+.badge.rejected, .badge.cancelled, .badge.expired {
+  background: rgba(248,113,113,0.12);
+  color: var(--danger);
+  border-color: rgba(248,113,113,0.35);
+}
+
+/* بطاقات KPI بلوحة التحكم الرئيسية */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.kpi-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kpi-card .label {
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+.kpi-card .value {
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* بطاقات التقارير */
+.report-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.report-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.report-card h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text);
+}
+.report-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+/* ---------------- شاشة الإطلاق الرئيسية (الرئيسية) - شبكة أيقونات نمط ERPNext/Frappe ---------------- */
+.home-header {
+  margin-bottom: 20px;
+}
+.home-header h1 {
+  margin: 0 0 4px;
+  font-size: 24.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.home-header p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+.home-launcher {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.home-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 24px 16px;
+}
+.home-tile {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 10px;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.home-tile:hover {
+  background: #F3F5F8;
+  transform: translateY(-2px);
+}
+.home-tile:active {
+  transform: translateY(0);
+}
+.home-tile-icon {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: inline-block;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  background: linear-gradient(150deg, var(--tile-c1) 0%, var(--tile-c2) 55%, var(--tile-c3) 100%);
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22)) drop-shadow(0 1px 1px rgba(0,0,0,0.12));
+}
+/* بريق زجاجي علوي - يحاكي انعكاس الضوء على سطح مجسّم، ومحصور داخل شكل الأيقونة نفسها عبر نفس القناع */
+.home-tile-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: inherit;
+  mask-image: inherit;
+  -webkit-mask-repeat: inherit;
+  mask-repeat: inherit;
+  -webkit-mask-position: inherit;
+  mask-position: inherit;
+  -webkit-mask-size: inherit;
+  mask-size: inherit;
+  background: radial-gradient(120% 90% at 28% 18%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.25) 32%, rgba(255,255,255,0) 60%);
+  mix-blend-mode: soft-light;
+}
+.home-tile-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1F2937;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* زر "الرئيسية" الكبير أعلى كل صفحة (غير صفحة الرئيسية نفسها) */
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 14px;
+  transition: opacity 0.15s ease, transform 0.08s ease;
+}
+.back-home-btn:hover { opacity: 0.85; }
+.back-home-btn:active { transform: scale(0.97); }
+
+.po-item-suggestion:last-child { border-bottom: none; }
+.po-item-suggestion:hover { background: var(--surface-2); }
+

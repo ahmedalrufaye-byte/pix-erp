@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>الدقة</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .login-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .login-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(45,212,191,0.08), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(99,102,241,0.08), transparent 40%);
+      pointer-events: none;
+    }
+    .login-card {
+      width: 380px;
+      padding: 36px 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      z-index: 1;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .brand .mark-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .settings-link {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      -webkit-app-region: no-drag;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 10px 0;
+    }
+    .server-row {
+      display: none;
+      gap: 8px;
+    }
+    .server-row.show { display: flex; }
+    .server-row input { flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <span class="mark"></span>
+    <span>الدقة — نظام إدارة الشركة</span>
+  </div>
+
+  <div class="login-wrap">
+    <div class="card login-card">
+      <div class="brand">
+        <div class="mark-lg">Q</div>
+        <h1>الدقة</h1>
+        <p>نسخة سطح المكتب لنظام إدارة الشركة</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="identifier">اسم المستخدم / البريد الإلكتروني</label>
+          <input id="identifier" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <input id="password" type="password" autocomplete="current-password" required />
+        </div>
+
+        <div class="error-banner" id="errorBanner"></div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">تسجيل الدخول</button>
+      </form>
+
+      <div class="server-row" id="serverRow">
+        <input id="serverInput" type="text" placeholder="http://localhost:8001/api/v1" />
+        <button class="btn btn-ghost" id="saveServerBtn">حفظ</button>
+      </div>
+      <button class="settings-link" id="toggleServer">إعدادات الاتصال بالخادم</button>
+    </div>
+  </div>
+
+  <div class="calibration-rule"></div>
+  <div class="footer-note">الدقة © 2026</div>
+
+  <script src="js/web-bridge.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

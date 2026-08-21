@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>الدقة — لوحة التحكم</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { display: flex; flex-direction: column; height: 100vh; }
+    .app-shell { flex: 1; display: flex; overflow: hidden; }
+
+    .sidebar {
+      width: 232px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      gap: 4px;
+      overflow: hidden;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      flex: 1;
+      min-height: 0;
+      padding-left: 4px;
+      margin-left: -4px;
+      scrollbar-width: auto;
+      scrollbar-color: var(--accent) transparent;
+    }
+    .sidebar-nav::-webkit-scrollbar { width: 10px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 5px;
+      border: 2px solid var(--surface);
+    }
+    .sidebar-nav::-webkit-scrollbar-thumb:hover { background: var(--accent-2); }
+    .sidebar .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 18px;
+      flex-shrink: 0;
+    }
+    .sidebar .brand-mini .mark {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; color: #FFFFFF;
+    }
+    .sidebar .brand-mini span { font-weight: 900; font-size: 16px; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      text-align: right;
+      -webkit-app-region: no-drag;
+      flex-shrink: 0;
+    }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: var(--surface-2); color: var(--accent); font-weight: 700; }
+    .nav-item .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+
+    .nav-section-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 10px 12px 3px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      flex-shrink: 0;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .topbar {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      -webkit-app-region: drag;
+    }
+    .titlebar .branch-select {
+      -webkit-app-region: no-drag;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .topbar .actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      -webkit-app-region: no-drag;
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    .content-scroll {
+      flex: 1;
+      overflow-y: auto;
+      direction: ltr; /* يفرض شريط التمرير جهة اليمين بصفحة RTL بدل يسارها الافتراضي */
+    }
+    .content {
+      direction: rtl; /* نرجّع اتجاه المحتوى نفسه RTL بعد ما قلبنا الحاوية الخارجية لـLTR فوق */
+      padding: 24px;
+    }
+
+    .page-title { font-size: 20px; font-weight: 900; margin: 0 0 4px; }
+    .page-sub { font-size: 13px; color: var(--text-muted); margin: 0 0 20px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .kpi-card .label { font-size: 12px; color: var(--text-muted); }
+    .kpi-card .value { font-size: 24px; font-weight: 900; }
+    .kpi-card .value.accent { color: var(--accent); }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .empty-state .rule { width: 120px; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .toolbar .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .toolbar select, .toolbar input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.data-table th {
+      text-align: right;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+    }
+    table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.data-table tr:hover td { background: var(--surface-2); }
+    table.data-table tbody tr:last-child td { border-bottom: none; }
+
+    .table-wrap {
+      max-height: calc(100vh - 260px);
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .table-wrap table.data-table th { border-radius: 0; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge.pending { background: rgba(251,191,36,0.15); color: var(--warning); }
+    .badge.approved, .badge.received, .badge.paid { background: rgba(52,211,153,0.15); color: var(--success); }
+    .badge.rejected, .badge.cancelled { background: rgba(248,113,113,0.15); color: var(--danger); }
+    .badge.shipped, .badge.draft { background: rgba(99,102,241,0.15); color: var(--accent-2); }
+
+    .report-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .report-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .report-card h3 { margin: 0; font-size: 15px; }
+    .report-card p { margin: 0; font-size: 12px; color: var(--text-muted); flex: 1; }
+    .report-card .btn { align-self: flex-start; }
+
+    .loading-row td { text-align: center; color: var(--text-muted); padding: 30px; }
+    .note-box {
+      background: rgba(99,102,241,0.08);
+      border: 1px solid rgba(99,102,241,0.3);
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="mark"></span>
+      <span style="font-size:14px;font-weight:700;color:var(--text);">الدقة — نظام إدارة الشركة</span>
+    </div>
+    <select class="branch-select" id="branchSelect" style="-webkit-app-region:no-drag;">
+      <option value="">كل الفروع (مجمّع)</option>
+    </select>
+  </div>
+
+  <div class="app-shell">
+    <div class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="icon-btn" id="homeBtn" title="الرئيسية" style="display:flex;align-items:center;gap:6px;width:auto;padding:0 14px;font-size:13px;font-weight:700;">
+            <span style="font-size:16px;">⌂</span> الرئيسية
+          </button>
+          <button class="icon-btn" id="hubBackBtn" style="display:none;align-items:center;gap:6px;width:auto;padding:0 14px;font-size:13px;font-weight:700;color:var(--accent);border-color:var(--accent);">
+            <span style="font-size:15px;">→</span> <span id="hubBackLabel"></span>
+          </button>
+          <span id="currentPageLabel" style="font-size:17px;font-weight:800;color:var(--text);"></span>
+        </div>
+        <div class="actions">
+          <span id="userLabel" style="font-size:13px;color:var(--text-muted);"></span>
+          <button class="icon-btn" id="themeToggle" title="تبديل الوضع الفاتح/الداكن">◐</button>
+          <button class="icon-btn" id="logoutBtn" title="تسجيل الخروج" style="width:auto;padding:0 12px;font-size:13px;">خروج</button>
+        </div>
+      </div>
+
+      <div class="content-scroll">
+        <div class="content" id="content">
+          <!-- يُملأ ديناميكيًا عبر router.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/web-bridge.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

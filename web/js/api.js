@@ -1,7 +1,7 @@
 // طبقة اتصال موحّدة بالـ Backend (FastAPI) — نفس المنطق المستخدم في تطبيق الموبايل
 // عدّل المسارات تحت "المسارات" إذا كانت تختلف عن الـ Backend الفعلي لديك.
 
-const DEFAULT_API_BASE = 'http://localhost:8001/api/v1';
+const DEFAULT_API_BASE = 'http://34.18.119.65:8001/api/v1';
 
 const ENDPOINTS = {
   login: '/auth/login',
